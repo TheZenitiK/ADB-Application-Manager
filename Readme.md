@@ -1,19 +1,103 @@
-Данный скрипт предназначен для удаления системных приложений на устройствах под управлением Android с помощью инструмента ADB. Он включает в себя базу системных приложений, удаление которых не нанесет вреда системе (однако, следует помнить, что вы делаете это на свой страх и риск). Скрипт подходит для различных оболочек, таких как MIUI, HyperOS, OriginOS, Realme UI и ColorOS, а также для удаления приложений Google и сторонних приложений, которые разработчики часто предустанавливают на новые устройства. Он подходит для всех устройств Android (если они не защищены dm-verity).
+```text
+      ___    ____   ____     __  ___
+     /   |  / __ \ / __ )   /  |/  /___ _____  ____ _____ ____  _____
+    / /| | / / / // __  |  / /|_/ / __ `/ __ \/ __ `/ __ `/ _ \/ ___/
+   / ___ |/ /_/ // /_/ /  / /  / / /_/ / / / / /_/ / /_/ /  __/ /
+  /_/  |_/_____//_____/  /_/  /_/\__,_/_/ /_/\__,_/\__, /\___/_/
+                                                  /____/
+```
 
-Инструкция по использованию:
-Для использования скрипта распакуйте архив в удобное место и запустите файл с расширением `.bat`. Подключите устройство, предварительно включив отладку по USB в настройках для разработчиков. На телефоне также необходимо разрешить компьютеру отладку. 
+**ADB Application Manager v2.0** — by **TheZenitiK**
 
-Когда вы запустите скрипт, нажмите «Enter». Если вы видите зеленую надпись **"Connected"**, значит, устройство подключено и готово к работе. Теперь, используя цифры, выбирайте нужные пункты и приложения для удаления. Если вы случайно удалили нужное приложение, вы можете его восстановить, нажав клавишу **88** и выбрав в меню приложение для восстановления. Если вы не уверены, какое приложение следует восстановить, воспользуйтесь пунктом **99**, который восстановит все удаленные приложения.                                                                                                                                                                                                                        
-Спасибо за доверие!
+![Version](https://img.shields.io/badge/version-2.0-111827?style=flat-square)
+![Platform](https://img.shields.io/badge/platform-Windows%20%7C%20Linux-111827?style=flat-square)
+![Root](https://img.shields.io/badge/root-not%20required-111827?style=flat-square)
 
+---
 
+Console utility (`.bat` for Windows and `.sh` for Linux) for safely removing pre-installed bloatware, adware, and spyware on Android without root access.
 
+### Features
 
-                                                                                                                                                                                                                                             
-This script is designed to remove system applications on devices running Android using the ADB tool. It includes a database of system applications whose removal will not harm the system (however, please remember that you do this at your own risk). The script is suitable for various interfaces, such as MIUI, HyperOS, OriginOS, Realme UI, and ColorOS, as well as for removing Google apps and third-party applications that developers often pre-install on new devices. It is applicable to all Android devices.
-    
-Instructions for Use:
-To use the script, unpack the archive in a convenient location and run the file with a `.bat` extension. Connect your device, making sure to enable USB debugging in the Developer Options. You also need to allow your computer to debug on the phone.
+- **Official Android SDK Platform-Tools** — works directly through Google's official `adb` binary with no third-party wrappers.
+- **Windows & Linux** — full feature parity between `ADB Application Manager v2.0.bat` (UTF-8 `chcp 65001`, Admin-safe) and `ADB_Application_Manager_v2.0.sh` (Bash with auto `chmod +x ./adb`).
+- **Bilingual UI (EN / RU)** — language selection on launch.
+- **Smart Device Detection** — handles `device`, `unauthorized`, and `offline` states, multi-device selection, and displays an aligned device info card.
+- **7 Curated Categories** — `MIUI / HyperOS`, `OriginOS`, `ColorOS`, `RealmeUI`, `Google Apps`, `Pre-installed Apps`, and `Pre-installed Spyware & Adware`.
+- **Interactive Search & Uninstall (`[40]`)** — search installed packages by keyword and remove selected items by number in a single loop.
+- **Custom Package Removal (`[50]`)** — remove any exact package ID for `User 0` with confirmation.
+- **Restore & Deleted Scanner (`[88]`)** — restore apps by category, by package name, or use `[9]` to list all uninstalled `User 0` packages and restore selected ones (`1 3 5`) or all at once (`99`).
 
-When you launch the script, press "Enter." If you see the green message **"Connected,"** your device is connected and ready to work. Now, using the numbers, select the desired options and applications to remove. If you accidentally deleted an unwanted application, you can restore it by pressing the **88** key and choosing the application for restoration. If you're unsure which application to restore, use option **99**, which will restore all deleted applications.
-Thank you for your trust!
+### Preview
+
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/61038b7e-6bef-4fdc-b4ce-5b34480d12c9" alt="ADB Application Manager v2.0" width="822" />
+</p>
+
+### Setup & Run
+
+1. On your Android device, open **Settings -> About Phone**, tap **Build Number** 7 times, then enable **USB Debugging** in **Developer Options**.
+2. Download the official **[Android SDK Platform-Tools](https://developer.android.com/tools/releases/platform-tools)** from Google.
+3. Place the required files in one folder and launch:
+
+**Windows:**
+```text
+ADB-Application-Manager/
+├── ADB Application Manager v2.0.bat
+├── adb.exe
+├── AdbWinApi.dll
+└── AdbWinUsbApi.dll
+```
+
+**Linux:**
+```bash
+chmod +x ADB_Application_Manager_v2.0.sh
+./ADB_Application_Manager_v2.0.sh
+```
+*(Place the Linux `adb` binary next to `ADB_Application_Manager_v2.0.sh`.)*
+
+> Packages are removed via `pm uninstall --user 0` without modifying the system partition and can be restored anytime via `[88]`.
+
+---
+
+<details>
+<summary><strong>Русский</strong> (нажмите, чтобы развернуть)</summary>
+
+Консольная утилита (`.bat` для Windows и `.sh` для Linux) для безопасного удаления предустановленного ПО, рекламы и шпионских модулей на Android без Root-прав.
+
+### Возможности
+
+- **Официальный Android SDK Platform-Tools** — использует оригинальный `adb` напрямую от Google без сторонних оболочек и скрытых служб.
+- **Windows и Linux** — полный паритет функций между `ADB Application Manager v2.0.bat` (кодировка UTF-8 `chcp 65001`, запуск от администратора) и `ADB_Application_Manager_v2.0.sh` (Bash, автовыдача прав `chmod +x ./adb`).
+- **Два языка (RU / EN)** — выбор русского или английского языка при запуске.
+- **Надежное определение устройства** — распознает статусы `device`, `unauthorized` и `offline`, поддерживает несколько устройств и выводит ровную карточку характеристик.
+- **7 готовых категорий** — `MIUI / HyperOS`, `OriginOS`, `ColorOS`, `RealmeUI`, `Google Apps`, `Предустановленное ПО` и `Вредоносное ПО и слежка`.
+- **Интерактивный поиск и удаление (`[40]`)** — поиск пакетов на телефоне по ключевому слову и удаление прямо из списка по номеру.
+- **Удаление по имени пакета (`[50]`)** — точечное удаление любого пакета для `User 0` с подтверждением.
+- **Восстановление и просмотр удаленных (`[88]`)** — возврат приложений по категориям, по имени пакета или через пункт `[9]` для просмотра всех удаленных пакетов и восстановления выбранных (`1 3 5`) либо всех сразу (`99`).
+
+### Установка и запуск
+
+1. На смартфоне откройте **Настройки -> О телефоне**, нажмите **7 раз на Номер сборки**, затем включите **Отладка по USB** в разделе **Для разработчиков**.
+2. Скачайте официальный **[Android SDK Platform-Tools](https://developer.android.com/tools/releases/platform-tools)** с сайта Google.
+3. Положите нужные файлы в одну папку и запустите скрипт:
+
+**Windows:**
+```text
+ADB-Application-Manager/
+├── ADB Application Manager v2.0.bat
+├── adb.exe
+├── AdbWinApi.dll
+└── AdbWinUsbApi.dll
+```
+
+**Linux:**
+```bash
+chmod +x ADB_Application_Manager_v2.0.sh
+./ADB_Application_Manager_v2.0.sh
+```
+*(Положите файл `adb` из Linux-архива Platform-Tools рядом со скриптом.)*
+
+> Удаление выполняется командой `pm uninstall --user 0` — системный раздел не затрагивается, любое приложение можно вернуть через пункт `[88]`.
+
+</details>
